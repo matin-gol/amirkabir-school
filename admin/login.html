@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>ورود مدیر | هنرستان امیرکبیر</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <main class="login-page">
+
+        <section class="login-card">
+
+            <div class="school-logo">ا</div>
+
+            <p class="school-name">
+                هنرستان فنی و حرفه‌ای امیرکبیر
+            </p>
+
+            <h1>ورود به پنل مدیریت</h1>
+
+            <p class="description">
+                برای مدیریت اخبار، پرسنل و کارگاه‌های هنرستان وارد حساب مدیر شوید.
+            </p>
+
+            <form class="login-form" action="/api/admin/login" method="post">
+
+                <label for="password">رمز عبور مدیر</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="رمز عبور را وارد کنید"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    ورود به پنل مدیریت
+                </button>
+
+            </form>
+
+            <p class="security-note">
+                🔒 این بخش مخصوص مدیران مجاز هنرستان است.
+            </p>
+
+            <a class="back-link" href="../index.html">
+                بازگشت به وب‌سایت اصلی
+            </a>
+
+        </section>
+
+        <footer class="page-footer">
+            تمامی حقوق متعلق به هنرستان امیرکبیر است.
+        </footer>
+
+    </main>
+
+</body>
+</html>
