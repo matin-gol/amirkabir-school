@@ -1,205 +1,243 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>داشبورد مدیریت | هنرستان امیرکبیر</title>
-
-    <link rel="stylesheet" href="admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1830">
+  <meta name="robots" content="noindex, nofollow">
+  <title>پنل مدیریت هنرستان</title>
+  <link rel="stylesheet" href="admin.css">
 </head>
-
 <body>
+  <!--
+    پنل مدیریت سایت هنرستان
+    این فایل فقط ساختار رابط کاربری است.
+    ورود امن و ذخیره دائمی اطلاعات باید توسط بک‌اند انجام شود.
+  -->
 
-    <div class="dashboard">
+  <main class="admin-page">
+    <!-- صفحه ورود؛ اعتبارسنجی واقعی باید در سرور انجام شود. -->
+    <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="login-mark" aria-hidden="true">✦</div>
+        <p class="eyebrow">مدیریت وب‌سایت</p>
+        <h1 id="login-title">ورود مدیر</h1>
+        <p class="muted">برای مدیریت محتوای وب‌سایت وارد حساب کاربری خود شوید.</p>
 
-        <!-- نوار کناری -->
-        <aside class="sidebar">
+        <form id="admin-login-form" autocomplete="on">
+          <label for="admin-username">نام کاربری</label>
+          <input id="admin-username" name="username" type="text" autocomplete="username" required>
 
-            <div class="brand">
+          <label for="admin-password">رمز عبور</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
 
-                <div class="brand-logo">ا</div>
+          <p class="form-message" id="login-message" role="alert" aria-live="polite"></p>
+          <button class="button button-primary button-wide" type="submit">ورود به پنل</button>
+        </form>
+        <a class="back-to-site" href="../index.html">بازگشت به وب‌سایت</a>
+      </div>
+    </section>
 
-                <div>
-                    <h2>هنرستان امیرکبیر</h2>
-                    <span>پنل مدیریت</span>
-                </div>
+    <!-- راه‌اندازی اولیه؛ فقط وقتی سرور اعلام کند اطلاعات پایه هنوز ثبت نشده‌اند. -->
+    <section class="login-screen" id="initial-setup-screen" aria-labelledby="setup-title" hidden>
+      <div class="login-card">
+        <div class="login-mark" aria-hidden="true">✦</div>
+        <p class="eyebrow">راه‌اندازی اولیه وب‌سایت</p>
+        <h1 id="setup-title">اطلاعات هنرستان را ثبت کنید</h1>
+        <p class="muted">برای شروع کار با پنل، نام، نشانی و شماره تماس هنرستان را وارد کنید. این اطلاعات بعداً از بخش‌های مربوط قابل ویرایش هستند.</p>
+        <form id="initial-setup-form" autocomplete="on">
+          <label for="setup-school-name">نام هنرستان</label>
+          <input id="setup-school-name" name="schoolName" type="text" maxlength="150" required>
+          <label for="setup-address">نشانی کامل هنرستان</label>
+          <textarea id="setup-address" name="address" rows="3" required></textarea>
+          <label for="setup-phone">شماره تماس</label>
+          <input id="setup-phone" name="phone" type="tel" inputmode="tel" required>
+          <p class="form-message" id="setup-message" role="alert" aria-live="polite"></p>
+          <button class="button button-primary button-wide" type="submit">ذخیره و ورود به پنل</button>
+        </form>
+        <button class="back-to-site" id="setup-logout-button" type="button">خروج از حساب</button>
+      </div>
+    </section>
 
+    <!-- داشبورد؛ پس از تأیید نشست مدیر توسط بک‌اند نمایش داده شود. -->
+    <section class="dashboard" id="admin-dashboard" hidden>
+      <aside class="sidebar" id="admin-sidebar">
+        <a class="brand" href="admin.html" aria-label="صفحه اصلی پنل مدیریت">
+          <span class="brand-icon" aria-hidden="true">✦</span>
+          <span><strong>پنل مدیریت</strong><small>وب‌سایت هنرستان</small></span>
+        </a>
+
+        <nav class="side-nav" aria-label="بخش‌های مدیریت">
+          <button class="nav-item active" type="button" data-target="panel-overview">نمای کلی</button>
+          <button class="nav-item" type="button" data-target="panel-identity">اطلاعات اصلی هنرستان</button>
+          <button class="nav-item" type="button" data-target="panel-about">معرفی هنرستان</button>
+          <button class="nav-item" type="button" data-target="panel-majors">رشته‌ها</button>
+          <button class="nav-item" type="button" data-target="panel-detectives">کارآگاه‌های هنرستان</button>
+          <button class="nav-item" type="button" data-target="panel-staff">کارکنان</button>
+          <button class="nav-item" type="button" data-target="panel-news">اخبار و اطلاعیه‌ها</button>
+          <button class="nav-item" type="button" data-target="panel-contact">اطلاعات تماس</button>
+          <button class="nav-item" type="button" data-target="panel-footer">پابرگ سایت</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="site-link" href="../index.html" target="_blank" rel="noopener">مشاهده وب‌سایت</a>
+          <button class="logout-button" id="logout-button" type="button">خروج از حساب</button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="topbar">
+          <button class="icon-button" id="sidebar-toggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false">☰</button>
+          <div>
+            <p class="eyebrow">سامانه مدیریت محتوا</p>
+            <h1 id="current-panel-title">نمای کلی</h1>
+          </div>
+          <span class="admin-status" id="admin-status">مدیریت محتوا</span>
+        </header>
+
+        <div class="content-area">
+          <div class="notice" id="global-message" role="status" aria-live="polite" hidden></div>
+
+          <!-- نمای کلی -->
+          <section class="admin-panel active" id="panel-overview" data-panel>
+            <div class="panel-heading">
+              <div><h2>خوش آمدید</h2><p>از این قسمت می‌توانید محتوای بخش‌های مختلف وب‌سایت را مدیریت کنید.</p></div>
             </div>
-
-
-            <!-- منوی داشبورد -->
-            <nav class="menu">
-
-                <a href="dashboard.html" class="menu-item active">
-                    <span>＋</span>
-                    افزودن خبر
-                </a>
-
-                <a href="../index.html" class="menu-item">
-                    <span>⌂</span>
-                    مشاهده سایت
-                </a>
-
-            </nav>
-
-
-            <!-- خروج از داشبورد -->
-            <div class="sidebar-bottom">
-
-                <a href="login.html" class="menu-item logout">
-                    <span>↪</span>
-                    خروج از داشبورد
-                </a>
-
+            <div class="overview-grid">
+              <article class="overview-card"><span>رشته‌ها</span><strong id="count-majors">۰</strong></article>
+              <article class="overview-card"><span>کارآگاه‌ها</span><strong id="count-detectives">۰</strong></article>
+              <article class="overview-card"><span>کارکنان</span><strong id="count-staff">۰</strong></article>
+              <article class="overview-card"><span>اخبار</span><strong id="count-news">۰</strong></article>
             </div>
+            <div class="info-box"><strong>راهنما</strong><p>برای ویرایش هر بخش، آن را از منوی کناری انتخاب کنید. تغییرات پس از اتصال به سرور و فشردن دکمه ذخیره، در وب‌سایت عمومی منتشر می‌شوند.</p></div>
+          </section>
 
-        </aside>
+          <!-- اطلاعات اصلی -->
+          <section class="admin-panel" id="panel-identity" data-panel hidden>
+            <div class="panel-heading"><div><h2>اطلاعات اصلی هنرستان</h2><p>نام و اطلاعات پایه‌ای که در سربرگ سایت نمایش داده می‌شوند.</p></div></div>
+            <form class="editor-form" id="identity-form" data-resource="identity">
+              <div class="form-grid">
+                <div class="field full"><label for="school-name-input">نام هنرستان</label><input id="school-name-input" name="schoolName" type="text" maxlength="150"></div>
+                <div class="field"><label for="school-logo-input">نشانی تصویر لوگو</label><input id="school-logo-input" name="logoUrl" type="url" placeholder="https://..."></div>
+                <div class="field"><label for="hero-image-input">نشانی تصویر بخش ابتدایی</label><input id="hero-image-input" name="heroImageUrl" type="url" placeholder="https://..."></div>
+                <div class="field full"><label for="hero-description-input">متن معرفی کوتاه</label><textarea id="hero-description-input" name="heroDescription" rows="4"></textarea></div>
+                <div class="field"><label for="hero-button-input">متن دکمه (اختیاری)</label><input id="hero-button-input" name="heroButtonText" type="text"></div>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">ذخیره اطلاعات اصلی</button></div>
+            </form>
+          </section>
 
+          <!-- معرفی هنرستان -->
+          <section class="admin-panel" id="panel-about" data-panel hidden>
+            <div class="panel-heading"><div><h2>معرفی هنرستان</h2><p>عنوان، توضیحات و تصویر بخش معرفی را ویرایش کنید.</p></div></div>
+            <form class="editor-form" id="about-form" data-resource="about">
+              <div class="form-grid">
+                <div class="field"><label for="about-heading-input">عنوان بخش</label><input id="about-heading-input" name="heading" type="text"></div>
+                <div class="field"><label for="about-subheading-input">زیرعنوان</label><input id="about-subheading-input" name="subheading" type="text"></div>
+                <div class="field full"><label for="about-title-input">عنوان معرفی</label><input id="about-title-input" name="title" type="text"></div>
+                <div class="field full"><label for="about-description-input">متن معرفی</label><textarea id="about-description-input" name="description" rows="7"></textarea></div>
+                <div class="field full"><label for="about-image-input">نشانی تصویر</label><input id="about-image-input" name="imageUrl" type="url" placeholder="https://..."></div>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">ذخیره معرفی</button></div>
+            </form>
+          </section>
 
-        <!-- محتوای اصلی -->
-        <main class="main-content">
+          <!-- الگوی مدیریت فهرست‌ها: رشته‌ها، کارآگاه‌ها، کارکنان و اخبار -->
+          <section class="admin-panel" id="panel-majors" data-panel hidden>
+            <div class="panel-heading"><div><h2>مدیریت رشته‌ها</h2><p>رشته‌های هنرستان را اضافه یا اطلاعات آن‌ها را اصلاح کنید.</p></div></div>
+            <form class="editor-form collection-form" id="majors-form" data-resource="majors">
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <div class="field"><label for="major-title">نام رشته</label><input id="major-title" name="title" type="text" required></div>
+                <div class="field"><label for="major-image">نشانی تصویر</label><input id="major-image" name="imageUrl" type="url" placeholder="https://..."></div>
+                <div class="field full"><label for="major-description">توضیحات رشته</label><textarea id="major-description" name="description" rows="4"></textarea></div>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">ذخیره رشته</button><button class="button button-secondary" type="reset">پاک کردن فرم</button></div>
+            </form>
+            <div class="list-heading"><h3>رشته‌های ثبت‌شده</h3><span id="majors-total">۰ مورد</span></div>
+            <div class="managed-list" id="majors-list" data-list="majors"><p class="empty-state">هنوز رشته‌ای ثبت نشده است.</p></div>
+          </section>
 
+          <section class="admin-panel" id="panel-detectives" data-panel hidden>
+            <div class="panel-heading"><div><h2>کارآگاه‌های هنرستان</h2><p>اطلاعات این بخش را مدیریت کنید.</p></div></div>
+            <form class="editor-form collection-form" id="detectives-form" data-resource="detectives">
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <div class="field"><label for="detective-title">عنوان</label><input id="detective-title" name="title" type="text" required></div>
+                <div class="field"><label for="detective-image">نشانی تصویر</label><input id="detective-image" name="imageUrl" type="url" placeholder="https://..."></div>
+                <div class="field full"><label for="detective-description">توضیحات</label><textarea id="detective-description" name="description" rows="4"></textarea></div>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">ذخیره مورد</button><button class="button button-secondary" type="reset">پاک کردن فرم</button></div>
+            </form>
+            <div class="list-heading"><h3>موارد ثبت‌شده</h3><span id="detectives-total">۰ مورد</span></div>
+            <div class="managed-list" id="detectives-list" data-list="detectives"><p class="empty-state">هنوز موردی ثبت نشده است.</p></div>
+          </section>
 
-            <!-- سربرگ -->
-            <header class="topbar">
+          <section class="admin-panel" id="panel-staff" data-panel hidden>
+            <div class="panel-heading"><div><h2>مدیریت کارکنان</h2><p>اطلاعات کارکنان و مسئولیت‌های آن‌ها را ثبت کنید.</p></div></div>
+            <form class="editor-form collection-form" id="staff-form" data-resource="staff">
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <div class="field"><label for="staff-name">نام و نام خانوادگی</label><input id="staff-name" name="title" type="text" required></div>
+                <div class="field"><label for="staff-role">سمت یا مسئولیت</label><input id="staff-role" name="role" type="text"></div>
+                <div class="field"><label for="staff-image">نشانی تصویر</label><input id="staff-image" name="imageUrl" type="url" placeholder="https://..."></div>
+                <div class="field full"><label for="staff-description">توضیحات (اختیاری)</label><textarea id="staff-description" name="description" rows="3"></textarea></div>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">ذخیره اطلاعات کارمند</button><button class="button button-secondary" type="reset">پاک کردن فرم</button></div>
+            </form>
+            <div class="list-heading"><h3>کارکنان ثبت‌شده</h3><span id="staff-total">۰ مورد</span></div>
+            <div class="managed-list" id="staff-list" data-list="staff"><p class="empty-state">هنوز اطلاعاتی ثبت نشده است.</p></div>
+          </section>
 
-                <div>
-                    <h1>داشبورد مدیریت</h1>
+          <section class="admin-panel" id="panel-news" data-panel hidden>
+            <div class="panel-heading"><div><h2>اخبار و اطلاعیه‌ها</h2><p>خبرها را ثبت و در زمان مناسب منتشر یا ویرایش کنید.</p></div></div>
+            <form class="editor-form collection-form" id="news-form" data-resource="news">
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <div class="field full"><label for="news-title">عنوان خبر</label><input id="news-title" name="title" type="text" required></div>
+                <div class="field"><label for="news-date">تاریخ انتشار</label><input id="news-date" name="date" type="date"></div>
+                <div class="field"><label for="news-image">نشانی تصویر خبر</label><input id="news-image" name="imageUrl" type="url" placeholder="https://..."></div>
+                <div class="field full"><label for="news-description">متن خبر یا اطلاعیه</label><textarea id="news-description" name="description" rows="7" required></textarea></div>
+                <div class="field"><label class="checkbox-label"><input name="published" type="checkbox" checked> انتشار در وب‌سایت</label></div>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">ذخیره خبر</button><button class="button button-secondary" type="reset">پاک کردن فرم</button></div>
+            </form>
+            <div class="list-heading"><h3>اخبار ثبت‌شده</h3><span id="news-total">۰ مورد</span></div>
+            <div class="managed-list" id="news-list" data-list="news"><p class="empty-state">هنوز خبری ثبت نشده است.</p></div>
+          </section>
 
-                    <p>
-                        به پنل مدیریت هنرستان امیرکبیر خوش آمدید.
-                    </p>
-                </div>
+          <!-- تماس -->
+          <section class="admin-panel" id="panel-contact" data-panel hidden>
+            <div class="panel-heading"><div><h2>اطلاعات تماس</h2><p>نشانی و شماره تماس قابل نمایش در سایت را وارد کنید.</p></div></div>
+            <form class="editor-form" id="contact-form" data-resource="contact">
+              <div class="form-grid">
+                <div class="field"><label for="contact-heading-input">عنوان بخش تماس</label><input id="contact-heading-input" name="heading" type="text"></div>
+                <div class="field"><label for="contact-subheading-input">زیرعنوان</label><input id="contact-subheading-input" name="subheading" type="text"></div>
+                <div class="field full"><label for="contact-address">نشانی هنرستان</label><textarea id="contact-address" name="address" rows="3"></textarea></div>
+                <div class="field"><label for="contact-phone">شماره تماس</label><input id="contact-phone" name="phone" type="tel" inputmode="tel"></div>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">ذخیره اطلاعات تماس</button></div>
+            </form>
+          </section>
 
+          <!-- پابرگ -->
+          <section class="admin-panel" id="panel-footer" data-panel hidden>
+            <div class="panel-heading"><div><h2>پابرگ سایت</h2><p>متن توضیحات و حق نشر پایین سایت را مدیریت کنید.</p></div></div>
+            <form class="editor-form" id="footer-form" data-resource="footer">
+              <div class="form-grid">
+                <div class="field full"><label for="footer-description-input">توضیحات پابرگ</label><textarea id="footer-description-input" name="description" rows="4"></textarea></div>
+                <div class="field full"><label for="footer-copyright-input">متن حق نشر</label><input id="footer-copyright-input" name="copyright" type="text"></div>
+              </div>
+              <div class="form-actions"><button class="button button-primary" type="submit">ذخیره پابرگ</button></div>
+            </form>
+          </section>
 
-                <div class="admin-profile">
+          <footer class="admin-footer">پنل مدیریت محتوای وب‌سایت هنرستان</footer>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                    <div class="avatar">م</div>
-
-                    <div>
-                        <strong>مدیر سایت</strong>
-                        <span>مدیریت هنرستان</span>
-                    </div>
-
-                </div>
-
-            </header>
-
-
-
-            <!-- بخش افزودن خبر -->
-            <section class="news-section">
-
-
-                <div class="section-heading">
-
-                    <h2>افزودن خبر جدید</h2>
-
-                    <p>
-                        خبر جدید هنرستان را از این قسمت در سایت منتشر کنید.
-                    </p>
-
-                </div>
-
-
-
-                <!-- فرم افزودن خبر -->
-                <form
-                    class="news-form"
-                    action="/api/admin/news"
-                    method="post"
-                    enctype="multipart/form-data"
-                >
-
-
-                    <!-- عنوان خبر -->
-                    <div class="form-group">
-
-                        <label for="news-title">
-                            عنوان خبر
-                        </label>
-
-                        <input
-                            type="text"
-                            id="news-title"
-                            name="title"
-                            placeholder="عنوان خبر را وارد کنید..."
-                            required
-                        >
-
-                    </div>
-
-
-
-                    <!-- متن خبر -->
-                    <div class="form-group">
-
-                        <label for="news-content">
-                            متن خبر
-                        </label>
-
-                        <textarea
-                            id="news-content"
-                            name="content"
-                            rows="8"
-                            placeholder="متن کامل خبر را اینجا بنویسید..."
-                            required
-                        ></textarea>
-
-                    </div>
-
-
-
-                    <!-- تصویر خبر -->
-                    <div class="form-group">
-
-                        <label for="news-image">
-                            تصویر خبر
-                        </label>
-
-                        <input
-                            type="file"
-                            id="news-image"
-                            name="image"
-                            accept="image/*"
-                            required
-                        >
-
-                        <small>
-                            تصویر موردنظر خود را از دستگاه انتخاب کنید.
-                        </small>
-
-                    </div>
-
-
-
-                    <!-- دکمه انتشار -->
-                    <button type="submit" class="submit-btn">
-                        انتشار خبر
-                    </button>
-
-
-                </form>
-
-            </section>
-
-
-
-            <!-- پابرگ -->
-            <footer class="footer">
-
-                تمامی حقوق متعلق به هنرستان امیرکبیر است.
-
-            </footer>
-
-
-        </main>
-
-    </div>
-
+  <script src="admin.js" defer></script>
 </body>
-
 </html>
