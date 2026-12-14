@@ -1,1127 +1,579 @@
+
+/* ==============================
+   1. General Settings
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
 :root {
-  --bg: #071426;
-  --bg-light: #0c1e35;
-  --card: #10243c;
-  --primary: #3b82f6;
-  --primary-light: #7dd3fc;
-  --text: #f1f5f9;
-  --muted: #a9bad0;
-  --border: rgba(148, 183, 220, 0.16);
+    --primary: #0b1830;
+    --primary-light: #142747;
+    --secondary: #176b50;
+    --secondary-light: #218363;
+    --background: #f5f7fa;
+    --white: #ffffff;
+    --text: #263449;
+    --text-light: #718096;
+    --border: #e4e9f0;
+
+    --shadow: 0 5px 25px rgba(11, 24, 48, 0.07);
+    --radius: 14px;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 95px;
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.9;
-  overflow-x: hidden;
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    direction: rtl;
+    line-height: 1.8;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
 }
 
 button {
-  font: inherit;
+    font-family: inherit;
 }
 
-.topbar {
-  background: #0d2340;
-  color: var(--primary-light);
-  text-align: center;
-  padding: 7px 16px;
-  font-size: 13px;
-  border-bottom: 1px solid var(--border);
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* سربرگ */
+.section {
+    padding: 85px 0;
+}
+
+
+/* ==============================
+   2. Header
+================================ */
+
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding: 14px 7%;
-  background: rgba(7, 20, 38, 0.94);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(14px);
+    width: 100%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
+.header-content {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
-.brand-icon,
-.about-mark {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #60a5fa, #2563eb);
-  color: white;
-  border-radius: 14px;
-  font-size: 28px;
-  font-weight: bold;
-  width: 48px;
-  height: 48px;
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--primary);
 }
 
-.brand strong,
-.brand small {
-  display: block;
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
 }
 
-.brand strong {
-  font-size: 16px;
+.navigation a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    transition: 0.3s;
 }
 
-.brand small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.nav a {
-  color: #c7d5e7;
-  font-size: 13px;
-  transition: color 0.2s;
-}
-
-.nav a:hover,
-.nav a:focus-visible {
-  color: var(--primary-light);
+.navigation a:hover {
+    color: var(--secondary);
 }
 
 .menu-toggle {
-  display: none;
-  background: var(--card);
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 5px 12px;
-  cursor: pointer;
-  font-size: 22px;
+    display: none;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 23px;
+    cursor: pointer;
 }
 
-/* بخش اصلی */
+
+/* ==============================
+   3. Hero Section
+================================ */
+
 .hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 45px;
-  min-height: 540px;
-  padding: 75px 9%;
-  overflow: hidden;
-    background:
-    linear-gradient(
-            rgba(5, 15, 40, 0.50),
-            rgba(5, 15, 40, 0.65)
-        ),
-        url("./20261017_091559(1).jpg") center / cover no-repeat;
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    color: var(--white);
+    padding: 90px 0;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 2;
-}
-
-.eyebrow {
-  display: inline-block;
-  color: var(--primary-light);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.hero h1 {
-  font-size: clamp(34px, 4.5vw, 57px);
-  line-height: 1.55;
-  margin-bottom: 16px;
-}
-
-.hero h1 span {
-  display: block;
-  color: var(--primary-light);
-}
-
-.hero-content > p {
-  color: var(--muted);
-  max-width: 520px;
-  font-size: 15px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  padding: 11px 19px;
-  font-size: 13px;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: white;
-  border: 1px solid var(--primary);
-}
-
-.btn-primary:hover {
-  background: #2563eb;
-}
-
-.btn-outline {
-  border: 1px solid #55718f;
-  color: white;
-}
-
-.btn-outline:hover {
-  background: var(--card);
-}
-
-.hero-stats {
-  display: flex;
-  gap: 45px;
-  margin-top: 35px;
-}
-
-.hero-stats div {
-  display: flex;
-  flex-direction: column;
-}
-
-.hero-stats strong {
-  font-size: 25px;
-  color: white;
-}
-
-.hero-stats span {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* تصویرسازی گرافیکی بدون نیاز به عکس */
-.hero-visual {
-  min-height: 330px;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.hero-symbol {
-  display: grid;
-  place-items: center;
-  width: 180px;
-  height: 180px;
-  border-radius: 38px;
-  background: linear-gradient(145deg, #183b64, #10243c);
-  border: 1px solid #477bb3;
-  box-shadow: 0 25px 80px #0005;
-  color: var(--primary-light);
-  font-size: 100px;
-  font-weight: bold;
-  transform: rotate(-7deg);
-  z-index: 2;
-}
-
-.orbit {
-  position: absolute;
-  border: 1px solid #477bb366;
-  border-radius: 50%;
-}
-.orbit-one {
-  width: 280px;
-  height: 280px;
-}
-
-.orbit-two {
-  width: 350px;
-  height: 350px;
-  border-style: dashed;
-}
-
-.floating-card {
-  position: absolute;
-  z-index: 3;
-  background: #152c48;
-  border: 1px solid #416286;
-  border-radius: 12px;
-  padding: 10px 15px;
-  box-shadow: 0 12px 30px #0004;
-  font-size: 12px;
-}
-
-.floating-card span {
-  color: var(--primary-light);
-  margin-left: 5px;
-}
-
-.card-top {
-  top: 28px;
-  right: 0;
-}
-
-.card-bottom {
-  bottom: 28px;
-  left: 0;
-}
-
-/* بخش‌های عمومی */
-.section {
-  padding: 80px 9%;
-}
-
-.section-heading {
-  text-align: center;
-  max-width: 650px;
-  margin: 0 auto 38px;
-}
-
-.section-heading .eyebrow {
-  margin-bottom: 4px;
-}
-
-.section-heading h2,
-.contact-box h2 {
-  font-size: clamp(24px, 3vw, 34px);
-  line-height: 1.7;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* درباره ما */
-.about {
-  background: #0a192c;
-}
-
-.about-box {
-  max-width: 900px;
-  margin: auto;
-  padding: 30px;
-  display: flex;
-  align-items: flex-start;
-  gap: 25px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-}
-
-.about-mark {
-  flex-shrink: 0;
-  width: 70px;
-  height: 70px;
-  font-size: 38px;
-  border-radius: 18px;
-}
-
-.about-box h3 {
-  font-size: 20px;
-  margin-bottom: 12px;
-}
-
-.about-box p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-/* کارت رشته‌ها */
-.fields-section {
-  background:
-    radial-gradient(ellipse at 50% 0%, #102d4b, transparent 60%),
-    var(--bg);
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.field-card {
-  position: relative;
-  background: linear-gradient(145deg, #112640, #0b1c31);
-  border: 1px solid var(--border);
-  padding: 24px 20px;
-  border-radius: 16px;
-  transition: transform 0.25s, border-color 0.25s;
-  overflow: hidden;
-}
-
-.field-card:hover {
-  transform: translateY(-6px);
-  border-color: #5283b8;
-}
-
-.field-icon {
-  width: 53px;
-  height: 53px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  font-size: 29px;
-  margin-bottom: 20px;
-}
-
-.purple {
-  color: #c4b5fd;
-  background: #6d28d922;
-}
-
-.blue {
-  color: #7dd3fc;
-  background: #0284c722;
-}
-
-.green {
-  color: #86efac;
-  background: #16a34a22;
-}
-
-.orange {
-  color: #fdba74;
-  background: #ea580c22;
-}
-
-.field-number {
-  position: absolute;
-  left: 18px;
-  top: 18px;
-  color: #8ba1bb;
-  opacity: 0.45;
-  font-size: 12px;
-}
-
-.field-card h3 {
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-
-.field-card p {
-  color: var(--muted);
-  font-size: 13px;
-  min-height: 100px;
-}
-
-.text-link {
-  display: inline-block;
-  color: var(--primary-light);
-  font-size: 12px;
-  margin-top: 18px;
-}
-
-/* کارگاه‌ها */
-.workshops {
-  background: #0a192c;
-}
-
-.workshop-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.workshop-card {
-  background: #10243c;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 23px;
-}
-
-.workshop-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #1d4771;
-  color: var(--primary-light);
-  margin-bottom: 16px;
-  font-weight: bold;
-}
-
-.workshop-card h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.workshop-card p {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-/* اخبار */
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.news-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: transform 0.2s;
-}
-
-.news-card:hover {
-  transform: translateY(-4px);
-}
-
-.news-image {
-  height: 150px;
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  font-weight: bold;
-  color: #dbeafe;
-}
-
-.news-image-one {
-  background: linear-gradient(135deg, #163f68, #2563eb);
-}
-
-.news-image-two {
-  background: linear-gradient(135deg, #164e63, #0e7490);
-}
-
-.news-image-three {
-  background: linear-gradient(135deg, #312e81, #4338ca);
-}
-
-.news-body {
-  padding: 20px;
-}
-.news-tag {
-  display: inline-block;
-  color: var(--primary-light);
-  font-size: 11px;
-  margin-bottom: 8px;
-}
-
-.news-body h3 {
-  font-size: 17px;
-  margin-bottom: 8px;
-}
-
-.news-body p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* تماس */
-.contact-section {
-  padding-top: 20px;
-}
-
-.contact-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  padding: 35px;
-  background: linear-gradient(120deg, #123357, #10243c);
-  border: 1px solid #315779;
-  border-radius: 20px;
-}
-
-.contact-box p {
-  color: var(--muted);
-  font-size: 13px;
-  max-width: 650px;
-}
-
-/* پایین سایت */
-.footer {
-  padding: 35px 20px;
-  background: #050e1b;
-  text-align: center;
-  border-top: 1px solid var(--border);
-}
-
-.footer-brand {
-  font-weight: bold;
-  font-size: 18px;
-}
-
-.footer p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.footer .copyright {
-  margin-top: 18px;
-}
-
-.developer-credit {
-  color: var(--primary-light) !important;
-}
-
-/* نمایش در موبایل و تبلت */
-@media (max-width: 1000px) {
-  .header {
-    padding: 14px 5%;
-  }
-
-  .nav {
-    gap: 12px;
-  }
-
-  .cards-grid,
-  .workshop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero {
-    padding: 65px 6%;
-    gap: 20px;
-  }
-
-  .section {
-    padding: 65px 6%;
-  }
-}
-
-@media (max-width: 700px) {
-  .header {
-    flex-wrap: wrap;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-top: 8px;
-  }
-
-  .nav.open {
     display: flex;
-  }
-
-  .nav a {
-    padding: 10px 5px;
-    border-top: 1px solid var(--border);
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 55px;
-  }
-
-  .hero-visual {
-    min-height: 300px;
-  }
-
-  .hero-symbol {
-    width: 145px;
-    height: 145px;
-    font-size: 80px;
-  }
-
-  .orbit-one {
-    width: 230px;
-    height: 230px;
-  }
-
-  .orbit-two {
-    width: 285px;
-    height: 285px;
-  }
-
-  .section {
-    padding: 55px 5%;
-  }
-
-  .about-box {
-    flex-direction: column;
-    padding: 23px;
-  }
-
-  .cards-grid,
-  .workshop-grid,
-  .news-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .field-card p {
-    min-height: auto;
-  }
-
-  .contact-box {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 25px;
-  }
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-.workshops-section {
-  padding: 80px 0;
+.hero-text {
+    flex: 1;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 32px;
+.hero-text h1 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 20px;
 }
 
-.section-label {
-  display: inline-block;
-  color: #8ab4ff;
-  font-size: 14px;
-  margin-bottom: 10px;
+.hero-text p {
+    font-size: 17px;
+    color: #d0d9e8;
+    margin-bottom: 30px;
 }
 
-.section-heading h2 {
-  color: #ffffff;
-  font-size: clamp(25px, 4vw, 36px);
-  margin: 0 0 12px;
+.hero-button {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 9px;
+    transition: 0.3s;
 }
 
-.section-heading p {
-  color: #c4cfe0;
-  line-height: 2;
+.hero-button:hover {
+    background: var(--secondary-light);
+    transform: translateY(-3px);
 }
 
-.workshop-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 28px 0;
+.hero-image {
+    flex: 1;
+    max-width: 500px;
 }
 
-.filter-btn {
-  border: 1px solid #334b70;
-  background: #142640;
-  color: #e8eef8;
-  padding: 10px 16px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 14px;
-  transition: background 0.2s, border-color 0.2s;
+.hero-image img {
+    width: 100%;
+    border-radius: 18px;
+    object-fit: cover;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
-  background: #2456a6;
-  border-color: #6598ed;
-  color: #ffffff;
+
+/* ==============================
+   4. Section Titles
+================================ */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
 }
 
-.filter-btn:focus-visible {
-  outline: 2px solid #9fc2ff;
-  outline-offset: 3px;
+.section-title h2 {
+    font-size: 29px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
 }
 
-.workshop-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+.section-title p {
+    font-size: 15px;
+    color: var(--text-light);
 }
 
-.workshop-card {
-  background: linear-gradient(145deg, #152945, #0e1b30);
-  border: 1px solid #2a4264;
-  border-radius: 16px;
-  padding: 24px;
-  color: #ffffff;
-  transition: transform 0.2s, border-color 0.2s;
+
+/* ==============================
+   5. About Section
+================================ */
+
+.about {
+    background: var(--white);
 }
 
-.workshop-card:hover {
-  transform: translateY(-4px);
-  border-color: #6598ed;
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 45px;
 }
 
-.workshop-card[hidden] {
-  display: none !important;
+.about-image,
+.about-text {
+    flex: 1;
 }
 
-.workshop-icon {
-  font-size: 32px;
-  margin-bottom: 16px;
+.about-image img {
+    width: 100%;
+    border-radius: var(--radius);
 }
 
-.workshop-field {
-  display: inline-block;
-  color: #a9caff;
-  background: #203b61;
-  border-radius: 20px;
-  padding: 5px 10px;
-  font-size: 12px;
-  margin-bottom: 12px;
+.about-text h3 {
+    font-size: 23px;
+    color: var(--primary);
+    margin-bottom: 15px;
 }
 
-.workshop-card h3 {
-  color: #ffffff;
-  font-size: 18px;
-  line-height: 1.8;
-  margin: 0 0 10px;
+.about-text p {
+    color: var(--text-light);
+    line-height: 2.2;
 }
 
-.workshop-card p {
-  color: #c4cfe0;
-  line-height: 2;
-  font-size: 14px;
-  margin: 0;
+
+/* ==============================
+   6. Dynamic Cards
+================================ */
+
+.majors-container,
+.detectives-container,
+.staff-container,
+.news-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
 }
 
-.workshop-note {
-  color: #aebdd2;
-  text-align: center;
-  font-size: 13px;
-  line-height: 2;
-  margin-top: 24px;
-}
-
-@media (max-width: 950px) {
-  .workshop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .workshops-section {
-    padding: 55px 0;
-  }
-
-  .workshop-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .workshop-card {
-    padding: 20px;
-  }
-
-  .workshop-filters {
-    gap: 8px;
-  }
-
-  .filter-btn {
-    padding: 9px 12px;
-    font-size: 13px;
-  }
-}
-.contact-details {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 26px;
-  width: 100%;
-}
-
-.contact-details p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 0;
-  padding: 18px 20px;
-
-  background: linear-gradient(135deg, #17385c, #102540);
-  border: 1px solid #315a82;
-  border-radius: 14px;
-
-  color: #d5e5f7;
-  font-size: 15px;
-  line-height: 2.2;
-
-  overflow-wrap: anywhere;
-  box-sizing: border-box;
-
-  transition:
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-/* عنوان اطلاعات؛ مانند شماره تماس و آدرس */
-
-.contact-details strong {
-  color: #83cfff;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-/* لینک شماره تماس */
-
-.contact-details a {
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-  direction: ltr;
-  unicode-bidi: isolate;
-  display: inline-block;
-  transition: color 0.25s ease;
-}
-
-.contact-details a:hover {
-  color: #83cfff;
-  text-decoration: underline;
-}
-
-/* جلوه هنگام رفتن نشانگر روی کارت */
-
-.contact-details p:hover {
-  border-color: #61b9f2;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 15%);
-}
-
-/* نمایش بهتر در موبایل */
-
-@media (max-width: 600px) {
-  .contact-details {
-    gap: 12px;
-    margin-top: 20px;
-  }
-
-  .contact-details p {
-    padding: 14px;
-    font-size: 14px;
-    gap: 6px;
-  }
-}
-.text-link {
-    font-family: inherit;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    text-align: right;
-}
-
-.field-more {
-    margin-top: 12px;
-    padding: 12px;
-    background: #0a192c;
+.card {
+    background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 2;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
 }
 
-.field-more[hidden] {
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(11, 24, 48, 0.12);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    color: var(--primary);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+
+/* ==============================
+   7. Alternating Sections
+================================ */
+
+.majors {
+    background: var(--background);
+}
+
+.detectives {
+    background: var(--white);
+}
+
+.staff {
+    background: var(--background);
+}
+
+.news {
+    background: var(--white);
+}
+
+
+/* ==============================
+   8. Contact Section
+================================ */
+
+.contact {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.contact .section-title h2 {
+    color: var(--white);
+}
+
+.contact .section-title p {
+    color: #c4cedc;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.contact-item {
+    padding: 30px;
+    background: var(--primary-light);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.contact-item h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.contact-item p {
+    color: #d0d9e8;
+    overflow-wrap: anywhere;
+}
+
+.map-container {
+    margin-top: 30px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+
+/* ==============================
+   9. Footer
+================================ */
+
+.footer {
+    background: #071224;
+    color: var(--white);
+    padding: 45px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-school h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.footer-school p {
+    color: #aab6c8;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #c4cedc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.copyright {
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    text-align: center;
+    color: #aab6c8;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   10. Empty Content
+================================ */
+
+/* Hide sections without information */
+
+.hero:has(#hero-school-name:empty):has(#hero-description:empty) {
     display: none;
 }
 
-/* بازطراحی بخش خوشامدگویی برای موبایل */
-@media (max-width: 700px) {
-    .hero {
+.about:has(#about-description:empty) {
+    display: none;
+}
+
+.majors:not(:has(.card)) {
+    display: none;
+}
+
+.detectives:not(:has(.card)) {
+    display: none;
+}
+
+.staff:not(:has(.card)) {
+    display: none;
+}
+
+.news:not(:has(.card)) {
+    display: none;
+}
+
+.contact:has(#school-address:empty):has(#school-phone:empty) {
+    display: none;
+}
+
+
+/* ==============================
+   11. Responsive Design
+================================ */
+
+@media (max-width: 992px) {
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .majors-container,
+    .detectives-container,
+    .staff-container,
+    .news-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-text h1 {
+        font-size: 31px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .header-content {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
         display: block;
-        min-height: auto;
-        padding: 38px 22px 30px;
-        background-position: center;
-        background-size: cover;
-        background-attachment: scroll;
-        overflow: hidden;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        box-shadow: var(--shadow);
+        padding: 10px 5%;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .navigation a {
+        padding: 12px 5px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 60px 0;
     }
 
     .hero-content {
-        width: 100%;
+        flex-direction: column;
         text-align: center;
     }
 
-    .hero .eyebrow {
-        font-size: 12px;
-        margin-bottom: 10px;
+    .hero-text h1 {
+        font-size: 28px;
     }
 
-    .hero h1 {
-        font-size: clamp(28px, 8vw, 36px);
-        line-height: 1.6;
-        margin-bottom: 14px;
+    .hero-image {
+        max-width: 100%;
     }
 
-    .hero-content > p {
+    .about-content {
+        flex-direction: column;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-title h2 {
+        font-size: 24px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .majors-container,
+    .detectives-container,
+    .staff-container,
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 24px;
+    }
+
+    .hero-text p {
         font-size: 14px;
-        line-height: 2;
-        margin: 0 auto;
     }
 
-    .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 12px;
-        margin-top: 22px;
+    .card img {
+        height: 190px;
     }
 
-    .hero-actions .btn {
-        width: 100%;
-        min-height: 48px;
+    .section {
+        padding: 45px 0;
     }
 
-    .hero-stats {
-        display: flex;
-        justify-content: space-around;
-        gap: 12px;
-        margin-top: 26px;
-    }
-
-    .hero-stats div {
-        align-items: center;
-        text-align: center;
-    }
-
-    .hero-stats strong {
-        font-size: 23px;
-    }
-
-    .hero-stats span {
-        font-size: 12px;
-    }
-
-    /* حذف تصویر گرافیکی اضافی در موبایل */
-    .hero-visual {
-        display: none;
-    }
-}
-
-/* بخش پرسنل هنرستان */
-.staff-section {
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            #102d4b,
-            transparent 65%
-        ),
-        var(--bg);
-}
-
-.staff-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.staff-card {
-    text-align: center;
-    padding: 28px 18px;
-    background: linear-gradient(145deg, #152945, #0e1b30);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    transition: transform 0.25s, border-color 0.25s;
-}
-
-.staff-card:hover {
-    transform: translateY(-5px);
-    border-color: #6598ed;
-}
-
-.staff-avatar {
-    display: grid;
-    place-items: center;
-    width: 76px;
-    height: 76px;
-    margin: 0 auto 18px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #3b82f6, #183b64);
-    border: 2px solid #6598ed;
-    color: #ffffff;
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.staff-card h3 {
-    color: #ffffff;
-    font-size: 15px;
-    line-height: 2;
-    margin-bottom: 8px;
-}
-
-.staff-card p {
-    color: #9cc9ff;
-    font-size: 13px;
-    margin: 0;
-}
-
-/* نمایش مناسب در تبلت */
-@media (max-width: 1000px) {
-    .staff-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* نمایش مناسب در موبایل */
-@media (max-width: 500px) {
-    .staff-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .staff-card {
-        padding: 22px 16px;
-    }
-}
-/* تصاویر کارگاه‌های هنرستان */
-.workshop-photo {
-    display: block;
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 12px;
-    margin-bottom: 18px;
-}
-
-/* تنظیم تصاویر در موبایل */
-@media (max-width: 600px) {
-    .workshop-photo {
-        height: 210px;
-    }
 }
