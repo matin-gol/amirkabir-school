@@ -1,467 +1,205 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="معرفی هنرستان امیرکبیر، رشته‌های تحصیلی، کارگاه‌ها و اخبار آموزشی">
-  <title>هنرستان امیرکبیر | آموزش و مهارت</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1830">
+    <meta name="description" content="">
+    <title></title>
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- نوار بالای سایت -->
-  <div class="topbar">
-    آموزش، مهارت و ساختن آینده
-  </div>
+    <!--
+        این فایل عمداً بدون اطلاعات اولیه است.
+        تمام عنوان‌ها، متن‌ها، تصاویر، لینک‌ها و کارت‌ها باید
+        بعداً از طریق JavaScript و API بک‌اند دریافت شوند.
+    -->
 
-  <!-- سربرگ و منو -->
-  <header class="header">
-    <a class="brand" href="#home" aria-label="صفحه اصلی هنرستان">
-      <span class="brand-icon">ا</span>
-      <span>
-        <strong>هنرستان امیرکبیر</strong>
-        <small>دانش، مهارت، پیشرفت</small>
-      </span>
-    </a>
+    <header class="header" id="site-header" hidden>
+        <div class="container header-content">
 
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      aria-label="باز کردن منو"
-      aria-expanded="false"
-      aria-controls="navMenu"
-    >☰</button>
+            <a href="#" class="logo" id="school-logo" hidden>
+                <span id="school-name"></span>
+            </a>
 
-    <nav class="nav" id="navMenu">
-      <a href="#home">صفحه اصلی</a>
-      <a href="#about">درباره ما</a>
-      <a href="#staff">پرسنل هنرستان</a>
-      <a href="#fields">رشته‌ها</a>
-      <a href="#workshops">کارگاه‌ها</a>
-      <a href="#news">اخبار</a>
-      <a href="#contact">تماس با ما</a>
-    </nav>
-  </header>
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="باز کردن منو"
+                aria-expanded="false"
+                aria-controls="navigation"
+                hidden>
+                ☰
+            </button>
 
-  <main>
-    <!-- بخش اصلی -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="eyebrow">به هنرستان امیرکبیر خوش آمدید</span>
+            <nav class="navigation" id="navigation" aria-label="منوی اصلی">
+                <!-- لینک‌های منو در صورت وجود اطلاعات، به‌صورت پویا ساخته می‌شوند. -->
+            </nav>
 
-        <h1>
-          امروز یاد بگیر،
-          <span>فردا بساز.</span>
-        </h1>
-
-        <p>
-          مسیری برای کشف استعدادها، یادگیری مهارت‌های تخصصی
-          و آماده‌شدن برای فرصت‌های آینده.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#fields">
-            آشنایی با رشته‌ها
-          </a>
-          <a class="btn btn-outline" href="#about">
-            درباره هنرستان
-          </a>
         </div>
+    </header>
 
-        <div class="hero-stats">
-          <div>
-            <strong>۴</strong>
-            <span>رشته تحصیلی</span>
-          </div>
-          <div>
-            <strong>۴</strong>
-            <span>کارگاه آموزشی</span>
-          </div>
+
+    <main id="main-content">
+
+        <!-- بخش معرفی؛ فقط پس از دریافت اطلاعات از سرور نمایش داده می‌شود. -->
+        <section class="hero" id="home" data-dynamic-section hidden>
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <h1 id="hero-school-name"></h1>
+                    <p id="hero-description"></p>
+                    <a href="#about" class="hero-button" id="hero-button" hidden></a>
+                </div>
+
+                <div class="hero-image" id="hero-image-wrapper" hidden>
+                    <img id="hero-image" alt="">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- معرفی و توضیحات -->
+        <section class="about section" id="about" data-dynamic-section hidden>
+            <div class="container">
+
+                <div class="section-title">
+                    <h2 id="about-heading"></h2>
+                    <p id="about-subheading"></p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-image" id="about-image-wrapper" hidden>
+                        <img id="about-image" alt="">
+                    </div>
+
+                    <div class="about-text">
+                        <h3 id="about-title"></h3>
+                        <p id="about-description"></p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- رشته‌ها -->
+        <section class="majors section" id="majors" data-dynamic-section hidden>
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="majors-heading"></h2>
+                    <p id="majors-subheading"></p>
+                </div>
+
+                <div class="majors-container" id="majors-container">
+                    <!-- کارت‌ها از داده‌های دریافتی ساخته می‌شوند. -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- کارآگاه‌ها -->
+        <section class="detectives section" id="detectives" data-dynamic-section hidden>
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="detectives-heading"></h2>
+                    <p id="detectives-subheading"></p>
+                </div>
+
+                <div class="detectives-container" id="detectives-container">
+                    <!-- کارت‌ها از داده‌های دریافتی ساخته می‌شوند. -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- کارکنان -->
+        <section class="staff section" id="staff" data-dynamic-section hidden>
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="staff-heading"></h2>
+                    <p id="staff-subheading"></p>
+                </div>
+
+                <div class="staff-container" id="staff-container">
+                    <!-- کارت‌ها از داده‌های دریافتی ساخته می‌شوند. -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- اخبار و اطلاعیه‌ها -->
+        <section class="news section" id="news" data-dynamic-section hidden>
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="news-heading"></h2>
+                    <p id="news-subheading"></p>
+                </div>
+
+                <div class="news-container" id="news-container">
+                    <!-- خبرها از داده‌های دریافتی ساخته می‌شوند. -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- اطلاعات تماس -->
+        <section class="contact section" id="contact" data-dynamic-section hidden>
+            <div class="container">
+
+                <div class="section-title">
+                    <h2 id="contact-heading"></h2>
+                    <p id="contact-subheading"></p>
+                </div>
+
+                <div class="contact-content">
+
+                    <div class="contact-item" id="address-wrapper" hidden>
+                        <h3 id="address-heading"></h3>
+                        <p id="school-address"></p>
+                    </div>
+
+                    <div class="contact-item" id="phone-wrapper" hidden>
+                        <h3 id="phone-heading"></h3>
+                        <p id="school-phone"></p>
+                    </div>
+
+                </div>
+
+                <div class="map-container" id="school-map" hidden></div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="footer" id="site-footer" hidden>
+        <div class="container footer-content">
+
+            <div class="footer-school" id="footer-school">
+                <h3 id="footer-school-name"></h3>
+                <p id="footer-description"></p>
+            </div>
+
+            <nav class="footer-links" id="footer-links" aria-label="پیوندهای پایین صفحه">
+                <!-- پیوندها به‌صورت پویا ساخته می‌شوند. -->
+            </nav>
+
+            <div class="copyright" id="copyright">
+                <p id="copyright-text"></p>
+            </div>
+
         </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="hero-symbol">ا</div>
-        <div class="floating-card card-top">
-          <span>✦</span> خلاقیت و نوآوری
-        </div>
-        <div class="floating-card card-bottom">
-          <span>✓</span> یادگیری مهارت
-        </div>
-      </div>
-    </section>
-
-    <!-- معرفی هنرستان -->
-    <section class="section about" id="about">
-      <div class="section-heading">
-        <span class="eyebrow">درباره ما</span>
-        <h2>هنرستان امیرکبیر</h2>
-        <p>محیطی برای یادگیری، تجربه و پرورش توانایی‌ها</p>
-      </div>
-
-      <div class="about-box">
-        <div class="about-mark">ا</div>
-        <div>
-          <h3>آموزش در کنار تجربه عملی</h3>
-          <p>
-            هنرستان امیرکبیر با ارائه رشته‌های گرافیک،
-            شبکه و نرم‌افزار، حسابداری و معماری داخلی،
-            بستری برای آشنایی دانش‌آموزان با مهارت‌های
-            تخصصی و مسیرهای شغلی فراهم می‌کند.
-          </p>
-          <p>
-            هدف این وب‌سایت، معرفی رشته‌ها، کارگاه‌ها،
-            اخبار و فعالیت‌های آموزشی هنرستان است.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    
-<!-- پرسنل هنرستان -->
-<section class="section staff-section" id="staff">
-  <div class="section-heading">
-    <span class="eyebrow">معرفی عوامل اجرایی</span>
-    <h2>پرسنل هنرستان</h2>
-    <p>
-      آشنایی با مدیر و عوامل اجرایی هنرستان امیرکبیر
-    </p>
-  </div>
-
-  <div class="staff-grid">
-
-    <article class="staff-card">
-      <div class="staff-avatar">م</div>
-      <h3>مدیریت</h3>
-      <p>سعید تجلی صفا</p>
-    </article>
-
-    <article class="staff-card">
-      <div class="staff-avatar">م</div>
-      <h3>معاون آموزشی</h3>
-      <p>مهدی کلوییان</p>
-    </article>
-
-    <article class="staff-card">
-      <div class="staff-avatar">م</div>
-      <h3>معاون اجرایی</h3>
-      <p>سید هاشم موسوی</p>
-    </article>
-
-    <article class="staff-card">
-      <div class="staff-avatar">م</div>
-      <h3>پرورشی</h3>
-      <p>متین آزادی</p>
-    </article>
-
-    <article class="staff-card">
-      <div class="staff-avatar">م</div>
-      <h3>معاون فنی</h3>
-      <p>محمدعلی چرخوگر</p>
-    </article>
-
-    <article class="staff-card">
-      <div class="staff-avatar">م</div>
-      <h3>سرپرست بخش</h3>
-      <p>حسن حمزه</p>
-    </article>
-
-    <article class="staff-card">
-      <div class="staff-avatar">م</div>
-      <h3>مشاور</h3>
-      <p>مهدی حسن آبادی</p>
-    </article>
-
-    <article class="staff-card">
-      <div class="staff-avatar">م</div>
-      <h3>سرپرست بخش</h3>
-      <p>غلامعلی طاهریان</p>
-    </article>
-
-  </div>
-</section>
+    </footer>
 
 
-    <!-- رشته‌ها -->
-    <section class="section fields-section" id="fields">
-      <div class="section-heading">
-        <span class="eyebrow">مسیر آینده تو</span>
-        <h2>رشته‌های تحصیلی</h2>
-        <p>با حوزه‌های آموزشی هنرستان بیشتر آشنا شو.</p>
-      </div>
+    <script src="script.js"></script>
 
-      <div class="cards-grid">
-        <article class="field-card">
-          <div class="field-icon purple">✎</div>
-          <span class="field-number">01</span>
-          <h3>گرافیک</h3>
-          <p>
-            آشنایی با اصول طراحی، ترکیب‌بندی، رنگ،
-            تصویرسازی و ارتباط بصری.
-          </p>
-          <button class="text-link" onclick="toggleFieldInfo(this)">
-                 بیشتر بدانید ←
-          </button>
-
-          <div class="field-more" hidden>
-    رشته «گرافیک» در هنرستان، آموزش هنرهای تجسمی و طراحی بصری است که به هنرجویان مهارت خلق آثار گرافیکی، عکاسی و تصویرسازی را می‌آموزد.
-            این رشته برای ورود به بازار کار طراحی، چاپ و تبلیغات یا ادامه تحصیل دانشگاهی بسیار مناسب است.
-          </div>
-        </article>
-<article class="field-card">
-          <div class="field-icon blue">⌘</div>
-          <span class="field-number">02</span>
-          <h3>شبکه و نرم‌افزار</h3>
-          <p>
-            آشنایی با برنامه‌نویسی، رایانه، شبکه‌های
-            کامپیوتری و فناوری اطلاعات.
-          </p>
-          <button class="text-link" onclick="toggleFieldInfo(this)">
-                 بیشتر بدانید ←
-          </button>
-
-          <div class="field-more" hidden>
-    در رشته شبکه و نرم‌افزار، هنرجویان با برنامه‌نویسی،
-    طراحی وب‌سایت، پایگاه داده و مفاهیم شبکه آشنا می‌شوند.
-    این رشته برای علاقه‌مندان به فناوری و ساخت نرم‌افزار مناسب است.
-          </div>
-        </article>
-
-        <article class="field-card">
-          <div class="field-icon green">▤</div>
-          <span class="field-number">03</span>
-          <h3>حسابداری</h3>
-          <p>
-            آشنایی با ثبت اسناد مالی، محاسبات،
-            گزارش‌های مالی و امور حسابداری.
-          </p>
-          <button class="text-link" onclick="toggleFieldInfo(this)">
-                 بیشتر بدانید ←
-          </button>
-
-          <div class="field-more" hidden>
-    رشته «حسابداری» در هنرستان، مهارتی کاربردی است که دانش‌آموزان را برای مدیریت امور
-            مالی و ورود سریع به
-            بازار کار آماده می‌کند. در این رشته، هنرجویان اصول ثبت اسناد، تحریر دفاتر و 
-            کار با نرم‌افزارهای مهم حسابداری را می‌آموزند. این مسیر هم برای اشتغال فوری به عنوان
-            کمک‌حسابدار در شرکت‌ها و فروشگاه‌ها مناسب است و هم امکان ادامه تحصیل دانشگاهی را فراهم می‌کند.
-          </div>
-        </article>
-
-        <article class="field-card">
-          <div class="field-icon orange">⌂</div>
-          <span class="field-number">04</span>
-          <h3>معماری داخلی</h3>
-          <p>
-            آشنایی با طراحی فضاهای داخلی،
-            نقشه‌خوانی، رنگ و چیدمان فضا.
-          </p>
-          <button class="text-link" onclick="toggleFieldInfo(this)">
-                 بیشتر بدانید ←
-          </button>
-
-          <div class="field-more" hidden>
-    رشته «معماری داخلی» در هنرستان، اصول طراحی، فضاسازی و بازسازی فضای درون ساختمان‌ها را به هنرجویان می‌آموزد. 
-            این رشته ترکیبی از خلاقیت هنری و مهارت‌های فنی است و مسیر ورود به بازار کار دکوراسیون و ادامه تحصیل را هموار می‌کند.
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- کارگاه‌ها -->
-    <section class="section workshops-section" id="workshops">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-label">فضاهای آموزشی</span>
-      <h2>کارگاه‌های هنرستان</h2>
-      <p>
-        آشنایی با کارگاه‌های تخصصی هنرستان امیرکبیر
-        و امکانات آموزشی هر رشته
-      </p>
-    </div>
-
-    <div class="workshop-filters" aria-label="فیلتر کارگاه‌ها">
-      <button class="filter-btn active" data-filter="all" aria-pressed="true">
-        همه کارگاه‌ها (۸)
-      </button>
-      <button class="filter-btn" data-filter="network" aria-pressed="false">
-        شبکه و نرم‌افزار (۴)
-      </button>
-      <button class="filter-btn" data-filter="architecture" aria-pressed="false">
-        معماری داخلی (۳)
-      </button>
-      <button class="filter-btn" data-filter="graphics" aria-pressed="false">
-        گرافیک (۱)
-      </button>
-    </div>
-
-    <div class="workshop-grid">
-
-      <!-- شبکه و نرم‌افزار: ۴ کارگاه -->
-      <article class="workshop-card" data-field="network">
-        <img
-          class="workshop-photo"
-          src="./20261017_093630.jpg"
-          alt="کارگاه شبکه و نرم‌افزار ۱"
-          loading="lazy"
-        >
-        <div class="workshop-icon">💻</div>
-        <span class="workshop-field">شبکه و نرم‌افزار</span>
-        <h3>کارگاه شبکه و نرم‌افزار ۱</h3>
-        <p>فضای آموزشی تخصصی برای تمرین مهارت‌های رایانه‌ای.</p>
-      </article>
-
-      <article class="workshop-card" data-field="network">
-        <img
-          class="workshop-photo"
-          src="./20261017_093508.jpg"
-          alt="کارگاه شبکه و نرم‌افزار 2"
-          loading="lazy"
-        >
-        <div class="workshop-icon">🖥️</div>
-        <span class="workshop-field">شبکه و نرم‌افزار</span>
-        <h3>کارگاه شبکه و نرم‌افزار ۲</h3>
-        <p>محیطی برای فعالیت‌های عملی مرتبط با رایانه و نرم‌افزار.</p>
-      </article>
-
-      <article class="workshop-card" data-field="network">
-        <div class="workshop-icon">🌐</div>
-        <span class="workshop-field">شبکه و نرم‌افزار</span>
-        <h3>کارگاه شبکه و نرم‌افزار ۳</h3>
-        <p>فضایی برای تمرین مباحث فنی و مهارت‌های تخصصی رشته.</p>
-      </article>
-
-      <article class="workshop-card" data-field="network">
-        <img
-          class="workshop-photo"
-          src="./20261017_115424.jpg"
-          alt="کارگاه شبکه و نرم‌افزار 4"
-          loading="lazy"
-        >
-        <div class="workshop-icon">⌨️</div>
-        <span class="workshop-field">شبکه و نرم‌افزار</span>
-        <h3>کارگاه شبکه و نرم‌افزار ۴</h3>
-        <p>محیطی برای یادگیری عملی و انجام تمرین‌های آموزشی.</p>
-      </article>
-
-      <!-- معماری داخلی: ۳ کارگاه -->
-      <article class="workshop-card" data-field="architecture">
-        <div class="workshop-icon">📐</div>
-        <span class="workshop-field">معماری داخلی</span>
-        <h3>کارگاه معماری داخلی ۱</h3>
-        <p>فضایی برای تمرین طراحی و آشنایی با اصول معماری داخلی.</p>
-      </article>
-
-      <article class="workshop-card" data-field="architecture">
-        <div class="workshop-icon">🏛️</div>
-        <span class="workshop-field">معماری داخلی</span>
-        <h3>کارگاه معماری داخلی ۲</h3>
-        <p>محیطی برای توسعه مهارت‌های طراحی و فعالیت‌های عملی.</p>
-      </article>
-
-      <article class="workshop-card" data-field="architecture">
-        <div class="workshop-icon">📏</div>
-        <span class="workshop-field">معماری داخلی</span>
-        <h3>کارگاه معماری داخلی ۳</h3>
-        <p>فضایی برای تمرین ایده‌پردازی و مهارت‌های تخصصی رشته.</p>
-      </article>
-
-      <!-- گرافیک: ۱ کارگاه -->
-      <article class="workshop-card" data-field="graphics">
-        <div class="workshop-icon">🎨</div>
-        <span class="workshop-field">گرافیک</span>
-        <h3>کارگاه گرافیک</h3>
-        <p>محیطی برای تمرین مهارت‌های طراحی گرافیک و کارهای بصری.</p>
-      </article>
-
-    </div>
-
-    <p class="workshop-note">
-      نام‌ها و توضیحات بالا فعلاً عمومی هستند و می‌توانند با اطلاعات
-      واقعی کارگاه‌های هنرستان جایگزین شوند.
-    </p>
-  </div>
-</section>
-
-    <!-- اخبار -->
-    <section class="section news-section" id="news">
-      <div class="section-heading">
-        <span class="eyebrow">تازه‌های هنرستان</span>
-        <h2>اخبار و اطلاعیه‌ها</h2>
-        <p>رویدادها و برنامه‌های آموزشی هنرستان</p>
-      </div>
-
-      <div class="news-grid">
-        <article class="news-card">
-          <div class="news-image news-image-one">خبر</div>
-          <div class="news-body">
-            <span class="news-tag">اطلاعیه</span>
-            <h3>اطلاعیه‌های آموزشی</h3>
-            <p>متن اطلاعیه رسمی هنرستان را اینجا قرار دهید.</p>
-          </div>
-        </article>
-
-        <article class="news-card">
-          <div class="news-image news-image-two">رویداد</div>
-          <div class="news-body">
-            <span class="news-tag">فعالیت‌ها</span>
-            <h3>برنامه‌ها و رویدادها</h3>
-            <p>گزارش برنامه‌ها و فعالیت‌های دانش‌آموزان.</p>
-          </div>
-        </article>
-
-        <article class="news-card">
-          <div class="news-image news-image-three">آموزش</div>
-          <div class="news-body">
-            <span class="news-tag">آموزشی</span>
-            <h3>فعالیت‌های کارگاهی</h3>
-            <p>نمونه پروژه‌ها و فعالیت‌های آموزشی رشته‌ها.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- تماس -->
-    <section class="section contact-section" id="contact">
-      <div class="contact-box">
-        <div>
-          <span class="eyebrow">ارتباط با ما</span>
-            <h2>تماس با هنرستان امیرکبیر</h2>
-              <p>
-      برای دریافت اطلاعات درباره رشته‌ها، کارگاه‌ها و امکانات آموزشی
-      هنرستان می‌توانید از راه‌های زیر با ما در ارتباط باشید.
-              </p>
-
-          <div class="contact-details">
-          <p>
-            <strong>شماره تماس:</strong>
-            <a href="tel:02333340916" dir="ltr">۰۲۳۳۳۳۴۰۹۱۶</a>
-          </p>
-
-          <p>
-            <strong>آدرس:</strong>
-        کوی فلسطین، بلوار میرزای شیرازی، خیابان قدس
-          </p>
-    </div>
-  </div>
-
-  <a class="btn btn-primary" href="#home">بازگشت به بالا</a>
-</div>
-    </section>
-  </main>
-<!-- پایین سایت -->
-  <footer class="footer">
-    <a class="footer-brand" href="#home">هنرستان امیرکبیر</a>
-    <p>آموزش، مهارت و آینده‌ای روشن</p>
-    <p class="copyright">
-      © <span id="currentYear"></span>
-      تمامی حقوق متعلق به هنرستان امیرکبیر است.
-    </p>
-    <p class="developer-credit">طراحی و توسعه وب‌سایت توسط متین گلعلی زاده (با کمک محمد جواد زرگر)</p>
-  </footer>
 </body>
 </html>
